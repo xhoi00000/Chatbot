@@ -1,0 +1,179 @@
+<?php
+// Përgjigjet e chatbot-it
+
+$response = "";
+
+if(isset($_POST['message'])){
+
+    $message = strtolower(trim($_POST['message']));
+
+    if(str_contains($message, "tarif")){
+        $response = "
+        📚 Tarifat e shkollës janë:<br><br>
+        • Regjistrimi: 5,000 Lekë<br>
+        • Pagesa mujore: 10,000 Lekë<br>
+        • Laboratorët: 2,000 Lekë
+        ";
+    }
+
+    elseif(str_contains($message, "burs")){
+        $response = "
+        🎓 Informacion për bursat:<br><br>
+        • Nxënësit me mesatare mbi 9.5 përfitojnë bursë.<br>
+        • Bursa mbulon deri në 50% të tarifës.
+        ";
+    }
+
+    elseif(str_contains($message, "regjistr")){
+        $response = "
+        📝 Regjistrimet janë të hapura çdo ditë nga ora 08:00 deri në 16:00.
+        ";
+    }
+
+    else{
+        $response = "
+        ❗ Më falni, nuk e kuptova pyetjen.<br>
+        Provoni të pyesni për tarifat, bursat ose regjistrimet.
+        ";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sekretaria e Shkollës Kolin Gjoka</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.chat-container{
+    width:420px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.chat-header{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.chat-box{
+    padding:20px;
+    min-height:350px;
+    background:#f1f5f9;
+}
+
+.message{
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:15px;
+    line-height:1.5;
+}
+
+.bot{
+    background:#dbeafe;
+}
+
+.user{
+    background:#2563eb;
+    color:white;
+}
+
+form{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:15px 20px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>Sekretaria e Shkollës Kolin Gjoka</h2>
+        <p>Chatbot Informues</p>
+    </div>
+
+    <div class="chat-box">
+
+        <div class="message bot">
+            Përshëndetje 👋<br><br>
+            Mund të pyesni për:
+            <br>• Tarifat
+            <br>• Bursat
+            <br>• Regjistrimet
+        </div>
+
+        <?php if(isset($_POST['message'])): ?>
+
+            <div class="message user">
+                <?php echo $_POST['message']; ?>
+            </div>
+
+            <div class="message bot">
+                <?php echo $response; ?>
+            </div>
+
+        <?php endif; ?>
+
+    </div>
+
+    <form method="POST">
+
+        <input 
+            type="text" 
+            name="message" 
+            placeholder="Shkruaj pyetjen..."
+            required
+        >
+
+        <button type="submit">Dërgo</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
